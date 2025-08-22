@@ -70,3 +70,11 @@ func main() {
 1. 通过自身标签，找到和自身标签相同的pod，即伙伴pod
 2. 通过k8s api监听伙伴pod的状态（增删）
 3. 其他部分与之前相同，最后创建一个service向外暴露即可
+
+获取到自己的owner
+1. 获取 RS 的 pod-template-hash 值
+RS_NAME="back-test-pod-7d885754c8"
+HASH=$(kubectl get rs $RS_NAME -n test -o jsonpath='{.metadata.labels.pod-template-hash}')
+
+2. 通过标签筛选 Pod
+kubectl get pods -n test -l pod-template-hash=$HASH
